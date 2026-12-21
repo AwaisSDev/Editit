@@ -12,7 +12,9 @@ from tempfile import TemporaryDirectory
 import numpy as np
 from PIL import Image
 
+import effects_reel
 import graphics
+import sfx
 import showcase
 import timeline
 from timeline import FPS, RATE, STEP
@@ -76,6 +78,8 @@ def speech(args, folder):
         plan = dict(cuts=cuts, scenes=scenes, words=words)
     duration = timeline.validate(plan, frames)
     timeline.cue_cards(plan, duration)
+    if not args.no_sfx:
+        plan.setdefault("sounds", sfx.events(plan["scenes"]))
     (folder / "plan.json").write_text(
         json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf8"
     )
@@ -86,10 +90,13 @@ def speech(args, folder):
         part[:240] *= ramp
         part[-240:] *= ramp[::-1]
         parts.append(part)
-    return plan, np.concatenate(parts)
+    voice = np.concatenate(parts)
+    if not args.no_sfx:
+        sfx.mix(voice, plan["sounds"])
+    return plan, voice
 
 
-def frames_from(path, cuts, loop, height):
+def frames_from(path, cuts, loop, height, fps=FPS):
     options = ["-stream_loop", "-1"] if loop else []
     # PPM carries the actual dimensions after phone rotation and scaling.
     command = (
@@ -100,7 +107,7 @@ def frames_from(path, cuts, loop, height):
             str(path.resolve()),
             "-an",
             "-vf",
-            f"fps={30 if loop else FPS},tpad=stop_mode=clone:stop_duration=0.1,"
+            f"fps={fps},tpad=stop_mode=clone:stop_duration=0.1,"
             f"scale='min(iw,{height})':'min(ih,{height})':force_original_aspect_ratio=decrease",
             "-frames:v",
             str(cuts[-1][1]),
@@ -159,7 +166,7 @@ def speech_frame(frame, plan, times, t, framing, width):
 def render(args, folder, plan, pcm, tiles):
     width, height = (720, 1280) if args.preview else (1080, 1920)
     sub_input, sub_output = [], []
-    fps = 30 if tiles else FPS
+    fps = 25 if args.sfx_reel == "glow" else (30 if tiles else FPS)
     if tiles:
         cuts = [[0, round(len(pcm) * fps / RATE)]]
     else:
@@ -199,11 +206,12 @@ def render(args, folder, plan, pcm, tiles):
             [w["start"] for w in plan["words"]],
         )
     framing = tuple(args.focus)
-    if not tiles and args.bed:
+    if args.bed:
         music = decode(args.bed, seconds=len(pcm) / RATE)
         if not len(music):
             raise ValueError("Music file is empty")
-        pcm += np.resize(music, len(pcm)) * (0.1 * np.std(pcm) / max(0.001, np.std(music)))
+        bed = np.resize(music, len(pcm)) * (0.1 * np.std(pcm) / max(0.001, np.std(music)))
+        pcm += bed[:, None] if tiles else bed
     with TemporaryDirectory(dir=folder) as tmp:
         track, movie = Path(tmp) / "mix.raw", Path(tmp) / "render.mp4"
         pcm.astype("<f4").tofile(track)
@@ -257,12 +265,13 @@ def render(args, folder, plan, pcm, tiles):
             str(movie),
         ]
         with sp.Popen(command, stdin=sp.PIPE) as enc:
-            for i, frame in enumerate(frames_from(args.source, cuts, bool(tiles), height)):
-                image = (
-                    showcase.compose(frame, tiles, i / fps, framing, width)
-                    if tiles
-                    else speech_frame(frame, plan, times, i / fps, framing, width)
-                )
+            for i, frame in enumerate(frames_from(args.source, cuts, bool(tiles), height, fps)):
+                if args.sfx_reel:
+                    image = effects_reel.compose(frame, tiles, i / fps, framing, width, args)
+                elif tiles:
+                    image = showcase.compose(frame, tiles, i / fps, framing, width)
+                else:
+                    image = speech_frame(frame, plan, times, i / fps, framing, width)
                 enc.stdin.write(image.tobytes())
         if enc.returncode:
             raise RuntimeError("FFmpeg encode failed")
@@ -312,7 +321,13 @@ def main():
     p.add_argument("--bed", type=Path, help="Optional quiet music under speech")
     p.add_argument("--preview", action="store_true", help="Render 720p instead of 1080p")
     p.add_argument("--plan-only", action="store_true")
+    p.add_argument("--no-sfx", action="store_true", help="Skip automatic speech edit accents")
     group = p.add_mutually_exclusive_group()
+    group.add_argument(
+        "--sfx-reel",
+        choices=["glow", "grid"],
+        help="Showcase synthesized sound effects over footage",
+    )
     group.add_argument("--tracks", type=Path, help="Music showcase JSON, replaces source audio")
     group.add_argument("--plan", type=Path, help="Render a corrected plan.json")
     group.add_argument("--words", type=Path, help="Use source word JSON instead of running Whisper")
@@ -321,6 +336,8 @@ def main():
         p.error(f"File missing: {args.source}")
     if len(args.labels) > 4 or len(args.assets) > 4 or not all(0 <= v <= 1 for v in args.focus):
         p.error("Use up to four labels/images and focus coordinates in [0,1]")
+    if args.sfx_reel and (args.plan_only or args.no_sfx):
+        p.error("The SFX showcase requires sound and video rendering")
     if args.tracks and (args.plan_only or args.bed):
         p.error("--tracks uses its own soundtrack and requires rendering")
     folder = (args.out or Path("output") / args.source.stem).resolve()
@@ -328,7 +345,9 @@ def main():
         p.error("Output directory must be empty. Choose a new --out folder.")
     folder.mkdir(parents=True, exist_ok=True)
     plan = tiles = None
-    if args.tracks:
+    if args.sfx_reel:
+        pcm, tiles = effects_reel.prepare(args.sfx_reel)
+    elif args.tracks:
         pcm, tiles = showcase.prepare(read(args.tracks), decode)
     else:
         plan, pcm = speech(args, folder)

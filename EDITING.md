@@ -1,6 +1,6 @@
-# Three Reel edits, shot by shot
+# Five Reel edits, shot by shot
 
-These notes come from reviewing the three linked videos, their audio and their post descriptions. Times are approximate, rounded to the nearest second. The measurements describe the Instagram streams available during review. The presets adapt the structure to a new take.
+These notes come from reviewing the five linked videos, their audio and their post descriptions. Times are approximate, rounded to the nearest second. The measurements describe the Instagram streams available during review. The presets adapt the structure to a new take.
 
 ## 1 · [Application content](https://www.instagram.com/p/DgFh7ies87v/)
 
@@ -42,7 +42,7 @@ These notes come from reviewing the three linked videos, their audio and their p
 - In both videos the presenter occupies roughly the bottom 27% in a rounded inset, with the face sometimes masked above its edge. The upper area carries one diagram, headline or example. The presenter returns to full frame for a definition, objection or conclusion.
 - Keep white captions near 64–66% of frame height. Use one word or a tight phrase per beat. Mix heavy sans type with occasional italic serif emphasis. Reserve red for a focal point. Green signals a positive outcome.
 - Use straight cuts for layout changes and short eased moves within a diagram. The voice continues over cuts. The openings include brief sound accents. The first two streams measured about −17.4 and −14.4 LUFS integrated on their reviewed mixes. Editit targets −15 LUFS and −1.5 dBTP.
-- The command-line renderer supplies the rounded crop, headline, word captions, cards, progress diagram and moving timeline highlight. It uses still images or numbered cards. The original cutouts, custom footage, kinetic charts and sound design need separate assets or a manual motion pass.
+- The command-line renderer supplies the rounded crop, headline, word captions, cards, progress diagram and moving timeline highlight. It uses still images or numbered cards. The original cutouts, custom footage, kinetic charts and exact sound design need separate assets or a manual motion pass.
 
 ## 3 · [Music sampler](https://www.instagram.com/p/DhDl5EHhtap/)
 
@@ -66,3 +66,35 @@ The visible labels in playback order are listed below. These are search cues fro
 | 26 s | Dimensions | Epic |
 
 For a sampler, film one locked-off shot for the length of the sequence. Choose an identifiable moment from each cleared track and set its offset. Twelve 2.4-second excerpts give a similar pace. For a spoken explainer, pick a single quiet instrumental bed and leave space for consonants.
+
+## 4 · [Isolated sound effects](https://www.instagram.com/p/Dd3r5DyxYxX/)
+
+**19.6 s, 9:16, 25 fps.** A presenter puts on headphones under a fixed title. A luminous waveform slides left through a warm, fixed playhead at about 31% of the screen height. The labels follow the sound. The pauses let each effect decay before the next one starts. Keep this track free of narration.
+
+| Approximate onset | What the Reel demonstrates | When to use it in your edit |
+| --- | --- | --- |
+| 0.1 s | 8-bit talking | A short text or character reveal |
+| 2.7 s | Old flash | Freeze frame or photo insert |
+| 4.2 s | Cinematic whoosh | Large layout change. Align the loudest part to the cut. |
+| 6.7 s | Night vision | A scan or focus change |
+| 8.6 / 9.1 s | Radio chirp and digital text | Confirmation followed by typing |
+| 10–13 s | Riser and low tail | Build toward a reveal, then let the next sentence breathe. |
+| 14.1 / 15.1 s | Counter and bicycle chain | Rapid numbers or a mechanical sequence |
+| 16.4 / 17.4 / 18.6 s | Camera click, shine, whoosh | Capture, highlight, exit |
+
+Use `--sfx-reel glow` to show a sequence of twelve original synthesized examples over a take. The template places the presenter below the waveform. For an explainer, pick only a few accents, leave room for the voice and review the mix on a phone speaker.
+
+## 5 · [Effects demonstrated in context](https://www.instagram.com/p/DgQRhV_yuKl/)
+
+**8.5 s, 9:16, 30 fps.** A full-frame selfie opens with ambient room sound. The edit switches to a dark timeline graphic with a blue waveform, moving red time marker, rounded example window and bottom call to action. A quiet musical bed connects the examples.
+
+| Time | Edit |
+| --- | --- |
+| 0–1.8 s | One personal shot and a short promise. Cut on the change of sound. |
+| 1.8–3.5 s | A digital sound accompanies an object display. The waveform scrolls under a stationary white marker. |
+| 3.5–5.4 s | A red panel replaces the footage. Each mechanical click lands on the next word or phrase, about 0.2 s apart. |
+| 5.4–6.4 s | A night street shot resets the viewer's attention. |
+| 6.4–7.8 s | White grid tiles reveal a new street view in staggered groups. Hold briefly so the new shot reads. |
+| 7.8–8.5 s | A charging sound and clicks land on the last change of image. |
+
+Use `--sfx-reel grid` with four photos in sequence. Editit supplies a short headline, word changes, a moving waveform and tiled reveals. It replaces the source sound throughout. Add a licensed instrumental with `--bed` if desired. All included effects are synthesized independently. The commercial pack from the post is not included.

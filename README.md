@@ -2,7 +2,7 @@
 
 Turn one spoken take into a vertical explainer, or make a music sampler over a continuous shot. Editit runs on your machine. No API key is required.
 
-[Read the three Reel breakdowns, with timestamps and song labels](EDITING.md)
+[Read the five Reel breakdowns, with timestamps and song labels](EDITING.md)
 
 ## First edit
 
@@ -24,7 +24,7 @@ With Codex, open the repository and try this prompt after setup.
 
 The [project skill](.agents/skills/editit/SKILL.md) gives Codex an editorial pass over the transcript and visuals. A plain CLI run uses local AI speech recognition and rule-based scene selection. It picks keywords for missing titles and labels. Supply your own for more precise language.
 
-## Three styles
+## Five styles
 
 **Timeline** opens on cards, cuts to the speaker and moves a red marker through the comparison. The highlight follows spoken labels in order. Missing cues are spaced between matched words. Use one to four labels and optional PNG or JPEG examples in matching order. Images are center-cropped. With no images, the renderer draws numbered cards.
 
@@ -55,6 +55,18 @@ The [project skill](.agents/skills/editit/SKILL.md) gives Codex an editorial pas
 .venv/bin/python editit.py input/desk.mp4 --tracks input/tracks.json --out output/songs
 ```
 
+**Sound effects** work two ways. In speech mode, card highlights get a click, a short whoosh leads into new graphics, and a low impact or chime marks a diagram or closing prompt. Use `--no-sfx` for voice alone. In plan.json, edit the `sounds` list to change a cue. For example, `{"at":2.5,"name":"Shine","db":-12}` starts a chime at 2.5 edited seconds with its peak 12 dB below speech RMS. Delete the entire key to regenerate timings from the revised scenes. Use an empty list to mute all accents.
+
+The two standalone modes replace the camera audio. **Glow** demonstrates twelve effects under a luminous playhead. **Grid** cuts from the source to five short demonstrations with click-timed words and tiled reveals. Use four optional image assets for the grid, or leave them off to use the source footage. Both modes accept `--title`, `--cta` and `--bed`.
+
+```sh
+.venv/bin/python editit.py input/take.mp4 --sfx-reel glow --out output/glow
+.venv/bin/python editit.py input/take.mp4 --sfx-reel grid --out output/grid
+.venv/bin/python sfx.py output/effects
+```
+
+The last command writes 14 original, synthesized 48 kHz WAVs to a new folder. Available names are Pixel talk, Flash, Impact, Scan, Radio, Data, Riser, Counter, Ratchet, Shutter, Shine, Whoosh, Click and Charge. The sampler uses a selection of these. No commercial pack is required.
+
 ## Fine-tune an edit
 
 ```sh
@@ -67,7 +79,7 @@ The [project skill](.agents/skills/editit/SKILL.md) gives Codex an editorial pas
 - `words` and `scenes` use **edited seconds**. If changing cuts, retime these too. Alternatively supply `--words input/words.json` with source timestamps such as `[{"start":0.1,"end":0.6,"text":"Hello"}]` to skip transcription and rebuild the cut.
 - Each scene starts at `start` and ends at the next scene. Use `face`, `cards`, `timeline`, `diamond` or `cta` for `mode`. Edit `title`, `labels`, and `assets` per scene. Set `active` to 1–4 for lit diamond facets. The first scene starts at zero.
 - Start with a centered presenter in a medium shot. Adjust `--focus 0.5 0.24` to move the crop in available horizontal and vertical space. A value of 0 favors left or top and 1 favors right or bottom. Framing is fixed. Check the inset before posting.
-- Output is H.264/AAC at 1080×1920, 24 fps for speech and 30 fps for music. Use `--preview` for 720×1280. Graphics use a 720-wide design grid. Speech exports include visible word captions, selectable phrase subtitles and a separate SRT. Check names, timing, contrast and crop before posting.
+- Output is H.264/AAC at 1080×1920, 24 fps for speech, 25 fps for glow and 30 fps for grid and music. Use `--preview` for 720×1280. Graphics use a 720-wide design grid. Speech exports include visible word captions, selectable phrase subtitles and a separate SRT. Check names, timing, contrast and crop before posting.
 
 ## Tooling and verification
 
