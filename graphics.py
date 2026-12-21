@@ -7,7 +7,7 @@ from functools import lru_cache
 from math import pi, sin
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 RED = "#dc1436"
 WHITE = "#faf9f9"
@@ -45,14 +45,30 @@ def ease(x):
     return 1 - (1 - min(1, max(x, 0))) ** 3
 
 
-@lru_cache(1)
-def board():
+@lru_cache(2)
+def board(style="graph"):
+    """Stationary square grid with a soft falloff behind the presenter."""
     im = Image.new("RGB", (720, 1280), "#08080a")
-    d = ImageDraw.Draw(im)
-    for x in range(0, 720, 15):
-        for y in range(0, 910, 15):
-            d.point((x, y), "#29282d")
-    return im
+    if style == "dots":
+        d = ImageDraw.Draw(im)
+        for x in range(0, 720, 15):
+            for y in range(0, 910, 15):
+                d.point((x, y), "#29282d")
+        return im
+    if style != "graph":
+        raise ValueError("Use graph or dots for the scene background")
+    grid = Image.new("RGB", im.size, "#101115")
+    draw = ImageDraw.Draw(grid)
+    for axis, limit in enumerate(grid.size):
+        for i in range(-12, 22):
+            pos = (360, 480)[axis] + i * 36
+            if 0 <= pos < limit:
+                color = "#373941" if i % 5 == 0 else "#272930"
+                draw.line((pos, 0, pos, 1280) if axis == 0 else (0, pos, 720, pos), color, width=1)
+    mask = Image.radial_gradient("L").resize((1152, 1680)).crop((216, 310, 936, 1590))
+    mask = mask.point(lambda v: max(0, 255 - (v / 210) ** 2 * 225))
+
+    return Image.composite(grid, im, mask)
 
 
 def header(d, title, age, cta):
@@ -97,7 +113,23 @@ def diamond(im, d, scene, age, duration):
     active = scene.get("active", 4)
     lit = min(active, int(age / max(0.28, duration * 0.18)) + 1) if active == 4 else active
     side = round(450 + 90 * ease(age * 2.8))
-    im.paste(gem(lit).resize((side, side)), (360 - side // 2, 486 - side // 2))
+    # Screen the halo into the grid so there is no opaque square around the diamond.
+    x, y = 360 - side // 2, 486 - side // 2
+    layer = gem(lit).resize((side, side))
+    glow = ImageChops.subtract(layer, Image.new("RGB", layer.size, "#08080a"))
+    merged = ImageChops.screen(im.crop((x, y, x + side, y + side)), glow)
+    mask = Image.new("L", layer.size)
+    ImageDraw.Draw(mask).polygon(
+        [
+            (side // 2, round(0.105 * side)),
+            (round(0.793 * side), side // 2),
+            (side // 2, round(0.895 * side)),
+            (round(0.207 * side), side // 2),
+        ],
+        255,
+    )
+    merged.paste(layer, (0, 0), mask)
+    im.paste(merged, (x, y))
     for i, label in enumerate(scene["labels"][:4]):
         x, y = [(133, 354), (587, 354), (587, 618), (133, 618)][i]
         text(d, (x, y), label, 27, 204, WHITE if i < lit else "#75747e")
@@ -177,7 +209,7 @@ def compose(frame, scene, age, duration, caption, since, framing, width=720):
         x, y = (w - width) // 2, (im.height - height) // 2
         im = im.crop((x, y, x + width, y + height))
     else:
-        im = board().copy()
+        im = board(scene.get("background", "graph")).copy()
         d = ImageDraw.Draw(im)
         header(d, scene["title"], age, mode == "cta")
         if mode == "diamond":

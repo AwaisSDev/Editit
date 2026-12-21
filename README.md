@@ -24,6 +24,20 @@ With Codex, open the repository and try this prompt after setup.
 
 The [project skill](.agents/skills/editit/SKILL.md) gives Codex an editorial pass over the transcript and visuals. A plain CLI run uses local AI speech recognition and rule-based scene selection. It picks keywords for missing titles and labels. Supply your own for more precise language.
 
+## Graph paper and Reel audio
+
+A stationary charcoal square grid now sits behind the graphic scenes. To use the first preview's dots on a scene, set `"background": "dots"` in its plan entry.
+
+[Sound selection, WAV placement and exact word timings](SOUND-DESIGN.md)
+
+The WAVs stay in the ignored `input/reel-sfx/` directory. Extract the private audio ZIP at the repository root or run the command below with your local copies of the two references. Use footage and sounds you have permission to use.
+
+```sh
+.venv/bin/python extract_reels.py input/Dd3r5DyxYxX.mp4 input/DgQRhV_yuKl.mp4
+```
+
+The editor detects the folder on new edits. Without it, Editit generates effects locally. Existing plans retain their original sound bank. Pass `--sfx-bank reel` or `--sfx-bank synth` to regenerate cues with a specific bank.
+
 ## Five styles
 
 **Timeline** opens on cards, cuts to the speaker and moves a red marker through the comparison. The highlight follows spoken labels in order. Missing cues are spaced between matched words. Use one to four labels and optional PNG or JPEG examples in matching order. Images are center-cropped. With no images, the renderer draws numbered cards.
@@ -65,7 +79,7 @@ The two standalone modes replace the camera audio. **Glow** demonstrates twelve 
 .venv/bin/python sfx.py output/effects
 ```
 
-The last command writes 14 original, synthesized 48 kHz WAVs to a new folder. Available names are Pixel talk, Flash, Impact, Scan, Radio, Data, Riser, Counter, Ratchet, Shutter, Shine, Whoosh, Click and Charge. The sampler uses a selection of these. No commercial pack is required.
+The last command writes 14 original, synthesized 48 kHz WAVs to a new folder. Synthesized names are Pixel talk, Flash, Impact, Scan, Radio, Data, Riser, Counter, Ratchet, Shutter, Shine, Whoosh, Click and Charge. The sampler uses a selection of these. No commercial pack is required.
 
 ## Fine-tune an edit
 

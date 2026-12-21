@@ -1,4 +1,4 @@
-"""Original, deterministic sound design. No sampled recordings or external packs."""
+"""Synthesize a fallback bank or load the private WAVs cut by extract_reels."""
 
 import sys
 import wave
@@ -7,6 +7,7 @@ from pathlib import Path
 
 import numpy as np
 
+from extract_reels import FILTERED, ISOLATED
 from timeline import RATE
 
 
@@ -66,7 +67,27 @@ def library():
     return {k: v / max(abs(v).max(), 0.001) for k, v in sounds.items()}
 
 
-def events(scenes):
+REEL_FOLDER = Path("input/reel-sfx")
+OFFSETS = {name: round(sync - start, 3) for name, start, _, sync in ISOLATED + FILTERED}
+
+
+def bank(choice="auto", folder=REEL_FOLDER):
+    if choice == "synth" or (choice == "auto" and not folder.exists()):
+        return library()
+    result = {}
+    for name in OFFSETS:
+        path = folder / (name + ".wav")
+        with wave.open(str(path), "rb") as f:
+            if f.getframerate() != RATE or f.getsampwidth() != 2 or f.getnchannels() != 2:
+                raise ValueError(f"Expected a stereo 48 kHz PCM16 cut at {path}")
+            samples = np.frombuffer(f.readframes(f.getnframes()), "<i2").reshape(-1, 2).mean(axis=1)
+        if not samples.size or not np.max(np.abs(samples)):
+            raise ValueError(f"Empty clip at {path}")
+        result[name] = (samples / np.max(np.abs(samples))).astype("f")
+    return result
+
+
+def events(scenes, reel=False):
     result = []
     for i, scene in enumerate(scenes):
         mode, start = scene["mode"], scene["start"]
@@ -81,17 +102,30 @@ def events(scenes):
         else:
             for cue in scene.get("cues", [0]):
                 result.append({"at": round(start + cue, 3), "name": "Click", "db": -6})
+    if reel:
+        for item in result:
+            name = item["name"]
+            land = item["at"] + (0.21 if name == "Whoosh" else 0)
+            item["name"] = {"Click": "Single Click", "Impact": "Old Flash"}.get(name, name)
+            item["at"] = max(0, round(land - OFFSETS[item["name"]], 3))
+            item["db"] = {"Click": 4, "Whoosh": -1, "Impact": -4, "Shine": -4}[name]
     return result
 
 
-def mix(voice, events):
+def mix(voice, events, sounds=None):
+    sounds = library() if sounds is None else sounds
     # Gain in dB relative to the speech RMS, measured at the effect peak.
     level = float(np.std(voice))
     for event in events:
         t, db = event["at"], event.get("db", -10)
         if not 0 <= t < len(voice) / RATE or not -60 <= db <= 6:
             raise ValueError("Set effect times in edited seconds and db between -60 and +6")
-        place(voice, library()[event["name"]], t, level * 10 ** (db / 20))
+        name = event["name"]
+        if name not in sounds:
+            raise ValueError(
+                f"{name} is missing from the selected bank. Check the plan and --sfx-bank."
+            )
+        place(voice, sounds[name], t, level * 10 ** (db / 20))
 
 
 def export(folder):

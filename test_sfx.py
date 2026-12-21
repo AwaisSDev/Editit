@@ -41,3 +41,45 @@ class SoundTests(unittest.TestCase):
                 out = effects_reel.compose(frame, tiles, t, (0.5, 0.24), 720, args)
                 self.assertEqual(out.size, (720, 1280))
                 self.assertEqual(out.mode, "RGB")
+
+
+class ReelTests(unittest.TestCase):
+    def test_reel_sync(self):
+        scenes = [{"mode": "face", "start": 0}, {"mode": "timeline", "start": 1, "cues": [0, 0.5]}]
+        events = sfx.events(scenes, True)
+        self.assertEqual([e["name"] for e in events], ["Whoosh", "Single Click", "Single Click"])
+        self.assertEqual([e["at"] for e in events], [0.723, 0.983, 1.483])
+
+    def test_local_bank_and_templates(self):
+        import tempfile
+        import wave
+        from pathlib import Path
+
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "bank"
+            self.assertIs(sfx.bank("auto", folder), sfx.library())
+            with self.assertRaises(FileNotFoundError):
+                sfx.bank("reel", folder)
+            folder.mkdir()
+            for name in sfx.OFFSETS:
+                with wave.open(str(folder / (name + ".wav")), "wb") as f:
+                    f.setparams((2, 2, RATE, 0, "NONE", ""))
+                    f.writeframes(np.ones((480, 2), "<i2").tobytes())
+            sounds = sfx.bank("auto", folder)
+            self.assertEqual(len(sounds), 16)
+            self.assertIs(sfx.bank("synth", folder), sfx.library())
+            for style in ["grid", "glow"]:
+                audio, tiles = effects_reel.prepare(style, sounds)
+                self.assertTrue(np.any(audio))
+                args = Namespace(sfx_reel=style, title=None, cta=None, assets=[])
+                image = effects_reel.compose(
+                    Image.new("RGB", (360, 640)), tiles, 4.2, (0.5, 0.24), 720, args
+                )
+                self.assertEqual(image.size, (720, 1280))
+
+    def test_graph_paper(self):
+        import graphics
+
+        grid = graphics.board()
+        self.assertGreater(grid.getpixel((360, 461))[0], grid.getpixel((361, 461))[0])
+        self.assertNotEqual(grid.getpixel((360, 461)), graphics.board("dots").getpixel((360, 461)))

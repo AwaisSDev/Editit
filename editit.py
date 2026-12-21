@@ -79,7 +79,14 @@ def speech(args, folder):
     duration = timeline.validate(plan, frames)
     timeline.cue_cards(plan, duration)
     if not args.no_sfx:
-        plan.setdefault("sounds", sfx.events(plan["scenes"]))
+        selection = args.sfx_bank
+        if selection == "auto" and "sounds" in plan:
+            selection = plan.get("bank", "synth")
+        sounds = sfx.bank(selection)
+        reel = "Single Click" in sounds
+        plan["bank"] = "reel" if reel else "synth"
+        if "sounds" not in plan or args.sfx_bank != "auto":
+            plan["sounds"] = sfx.events(plan["scenes"], reel)
     (folder / "plan.json").write_text(
         json.dumps(plan, indent=2, ensure_ascii=False), encoding="utf8"
     )
@@ -92,7 +99,7 @@ def speech(args, folder):
         parts.append(part)
     voice = np.concatenate(parts)
     if not args.no_sfx:
-        sfx.mix(voice, plan["sounds"])
+        sfx.mix(voice, plan["sounds"], sounds)
     return plan, voice
 
 
@@ -253,7 +260,11 @@ def render(args, folder, plan, pcm, tiles):
             "-crf",
             "18",
             "-af",
-            "loudnorm=I=-15:LRA=7:TP=-1.5",
+            (
+                "alimiter=limit=0.32:attack=3:release=55:latency=1,loudnorm=I=-14:LRA=7:TP=-1.8"
+                if args.sfx_reel
+                else "loudnorm=I=-15:LRA=7:TP=-1.5"
+            ),
             "-ar",
             "48000",
             "-c:a",
@@ -321,6 +332,12 @@ def main():
     p.add_argument("--bed", type=Path, help="Optional quiet music under speech")
     p.add_argument("--preview", action="store_true", help="Render 720p instead of 1080p")
     p.add_argument("--plan-only", action="store_true")
+    p.add_argument(
+        "--sfx-bank",
+        choices=["auto", "synth", "reel"],
+        default="auto",
+        help="Choose a bank and regenerate default sound cues",
+    )
     p.add_argument("--no-sfx", action="store_true", help="Skip automatic speech edit accents")
     group = p.add_mutually_exclusive_group()
     group.add_argument(
@@ -346,7 +363,7 @@ def main():
     folder.mkdir(parents=True, exist_ok=True)
     plan = tiles = None
     if args.sfx_reel:
-        pcm, tiles = effects_reel.prepare(args.sfx_reel)
+        pcm, tiles = effects_reel.prepare(args.sfx_reel, sfx.bank(args.sfx_bank))
     elif args.tracks:
         pcm, tiles = showcase.prepare(read(args.tracks), decode)
     else:

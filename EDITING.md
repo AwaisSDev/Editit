@@ -82,7 +82,7 @@ For a sampler, film one locked-off shot for the length of the sequence. Choose a
 | 14.1 / 15.1 s | Counter and bicycle chain | Rapid numbers or a mechanical sequence |
 | 16.4 / 17.4 / 18.6 s | Camera click, shine, whoosh | Capture, highlight, exit |
 
-Use `--sfx-reel glow` to show a sequence of twelve original synthesized examples over a take. The template places the presenter below the waveform. For an explainer, pick only a few accents, leave room for the voice and review the mix on a phone speaker.
+Use `--sfx-reel glow` to show a sequence of twelve examples from the installed bank over a take. The template places the presenter below the waveform. For an explainer, pick only a few accents, leave room for the voice and review the mix on a phone speaker.
 
 ## 5 · [Effects demonstrated in context](https://www.instagram.com/p/DgQRhV_yuKl/)
 
@@ -97,4 +97,4 @@ Use `--sfx-reel glow` to show a sequence of twelve original synthesized examples
 | 6.4–7.8 s | White grid tiles reveal a new street view in staggered groups. Hold briefly so the new shot reads. |
 | 7.8–8.5 s | A charging sound and clicks land on the last change of image. |
 
-Use `--sfx-reel grid` with four photos in sequence. Editit supplies a short headline, word changes, a moving waveform and tiled reveals. It replaces the source sound throughout. Add a licensed instrumental with `--bed` if desired. All included effects are synthesized independently. The commercial pack from the post is not included.
+Use `--sfx-reel grid` with four photos in sequence. Editit supplies a short headline, word changes, a moving waveform and tiled reveals. It replaces the source sound throughout. Add a licensed instrumental with `--bed` if desired. See [Sound design](SOUND-DESIGN.md) for the extracted clips, exact click timings and substitutions. The public repository ships a synthesized fallback and keeps private recordings out of Git.
