@@ -1,6 +1,6 @@
-# Five Reel edits, shot by shot
+# Seven Reel edits, shot by shot
 
-These notes come from reviewing the five linked videos, their audio and their post descriptions. Times are approximate, rounded to the nearest second. The measurements describe the Instagram streams available during review. The presets adapt the structure to a new take.
+These notes come from reviewing the seven linked videos, their audio and their post descriptions. Times are approximate, rounded for editing. The measurements describe the Instagram streams available during review. The presets adapt the structure to a new take.
 
 ## 1 · [Application content](https://www.instagram.com/p/DgFh7ies87v/)
 
@@ -98,3 +98,35 @@ Use `--sfx-reel glow` to show a sequence of twelve examples from the installed b
 | 7.8–8.5 s | A charging sound and clicks land on the last change of image. |
 
 Use `--sfx-reel grid` with four photos in sequence. Editit supplies a short headline, word changes, a moving waveform and tiled reveals. It replaces the source sound throughout. Add a licensed instrumental with `--bed` if desired. See [Sound design](SOUND-DESIGN.md) for the extracted clips, exact click timings and substitutions. The public repository ships a synthesized fallback and keeps private recordings out of Git.
+
+## 6 · [Word Triggers](https://www.instagram.com/reel/DgIW1cmMIIe/)
+
+**117.8 s, vertical 9:16, 24 fps.** Use this for an explainer that teaches a phrase, then shows how to apply it. The same marked-up script returns several times. Each return gives the viewer a new reason to look at it.
+
+| Time | Editing move |
+| --- | --- |
+| 0–7 s | Start with the presenter below a second video. Zoom toward the engagement icons, switch to a script with red marks, then go full-screen when the speaker names the idea. Give the name its own italic caption. |
+| 7–25 s | Keep the lower shot steady while the upper panel moves from script to phone to a brain and six labels. Light up just two in green. Use a fast scrolling feed to demonstrate the viewer's attention shifting. |
+| 25–44 s | Let the speaker explain directly. Show the profile, zoom into one line of copy, then return to the speaker for the reaction. |
+| 44–58 s | Pull the phrase out as a badge. Turn it green, bring back the marked script, then show three numbered rows. Only the current row becomes legible. |
+| 58–85 s | Pause on the presenter before the next step. Expand the second row into two groups of labels. Draw red outlines around the groups. Return to the step list, then reuse the groups with selected labels in green. |
+| 85–100 s | Move the familiar script to the left. Add three notes beside it in speaking order. Cut back to the speaker for the advice. |
+| 100–118 s | Contrast examples, show the script once more, then hold the actual workflow on screen under the closing prompt. |
+
+**For Editit** — keep the narration continuous through layout changes. Use a short accent when a selection changes. Alternate the face and cards layouts with the charcoal graph background. Prepare successive screenshots of the same script or list, with one change per image. Reserve the brightest color for the item being discussed.
+
+## 7 · [Back at it — the first Reel story](https://www.instagram.com/reel/DhAl2poT8gl/)
+
+**30.9 s, landscape, 30 fps.** Use this for a personal story with evidence and a joke. The speaker changes distance from the camera while the graphics appear in short bursts.
+
+| Time | Editing move |
+| --- | --- |
+| 0–3.5 s | Split the opening words around the face. Cut to a pinned calendar date, then a phone over green graph paper with moving shadows. A hand-drawn arrow connects the italic title to the phone. |
+| 3.5–7.5 s | Tilt the profile grid into view and push toward one post. Build the view count one spoken unit at a time. Shrink the speaker into a white frame for the reaction. |
+| 7.5–12.5 s | Place type on either side of the speaker. Switch briefly to monochrome for the correction, then return to color and let the gestures carry the sentence. |
+| 12.5–15.5 s | Blur out of the live shot. Reveal three green numbered cards on cream in time with three short verbs. Cut back to the face once the list is complete. |
+| 15.5–21.5 s | Change shot size on gestures. Cut to a moving inbox, then put two message cards behind the speaker to support the claim. Use redacted or staged examples. |
+| 21.5–24.5 s | Replace the busy background with one small message beside the face. Drop the music, hold the sideways glance through the silence and let the punchline land. |
+| 24.5–30.9 s | Bring the music back with the takeaway. Finish on a tighter letterboxed shot and leave a short tail for the music. |
+
+**For Editit** — preserve the deliberate pause with `--keep-pauses`. For a vertical adaptation, stack the phone above the speaker and keep the reaction message near the speaker's eyeline. The green grid, layered messages and music drop are reference directions for a custom edit. The vertical renderer does not create them automatically.

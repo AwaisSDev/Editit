@@ -2,7 +2,7 @@
 
 Turn one spoken take into a vertical explainer, or make a music sampler over a continuous shot. Editit runs on your machine. No API key is required.
 
-[Read the five Reel breakdowns, with timestamps and song labels](EDITING.md)
+[Read the seven Reel breakdowns, with timestamps and song labels](EDITING.md)
 
 ## First edit
 
