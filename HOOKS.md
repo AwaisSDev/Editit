@@ -55,6 +55,8 @@ For the closing prompt, reuse the last pattern: "There's one thing you can do in
 - Hands carry the emphasis, including raised fingers on the numbered versions.
 - The profile card appears above the label at about 18.3 s, as the creator points up and says "following".
 
+Next, [write the rest of the script](SCRIPTS.md) so the voice keeps its rhythm after the hook.
+
 ## Use it in Editit
 
 - **Pick the hook by ear.** Record all five versions back to back, listen, and keep the strongest true one as the opening of your take.
