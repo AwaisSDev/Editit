@@ -4,6 +4,7 @@
 
 - **Core kit:** Edit Kit by **Sahil Sharma**, MIT license. See [LICENSE](LICENSE).
 - **Extra skills:** open-source work by HeyGen, notedit, the ReelMimic contributors, iart.ai, Digital Samba, Anthropic, tuzhechen2005, John Heibel, Vincentwei1021 and Alisa Qian. [CREDITS.md](CREDITS.md) lists who made what, and [licenses](licenses) holds their terms.
+- **Author not named:** `skills/camera-arc` came in the kit, but the kit's credits do not say who made it or which license applies. If it is yours, tell us and we will credit you or remove it.
 - **Where we got it:** `Edit-Kit.zip`, shared on Google Drive by **adarshxdesign**. The kit does not include an Instagram or other social link.
 
 We are not affiliated with or endorsed by any of these creators, or by the creators and brands whose styles the kit names. The files are provided as is, with no warranty. If you own something here and want it changed or removed, please open an issue on this repository.
@@ -13,7 +14,6 @@ We are not affiliated with or endorsed by any of these creators, or by the creat
 This README section was added, and these files were left out:
 
 - All `.mp3` sound effects and music. The kit's notes list them as Mixkit downloads, and some could not be traced to a source.
-- `skills/camera-arc`, which the credits do not list, so its author and license are unclear.
 - The README images for `video-shotcraft`, which include AWS and PackyCode logos, and that project's `.github` folder.
 - Showcase videos, their thumbnails, one large demo GIF and a duplicate `vox-director.skill` package, to keep the repository small.
 

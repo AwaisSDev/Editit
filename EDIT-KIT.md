@@ -106,4 +106,4 @@ Things to know first:
 - Keep the kit's `LICENSE`, `CREDITS.md` and `licenses` folder with any copy you share. The parts use MIT and Apache 2.0.
 - **The sounds are not in this repository.** In the original zip, `/video-shotcraft` carries 149 effects and 5 music tracks, which its notes list as coming from Mixkit. The notes say a few cannot be traced and must be checked before commercial use. Get sounds from the source, or use the effects Editit generates.
 - The AWS and PackyCode logos in that skill were left out. They are trademarks and are not covered by its license.
-- `/camera-arc` was left out because the kit's credits do not list it.
+- `/camera-arc` is included, but the kit's credits do not name its author or license. Check before you reuse it elsewhere.
