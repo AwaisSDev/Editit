@@ -4,6 +4,12 @@ Turn one spoken take into a vertical explainer, or make a music sampler over a c
 
 [Read the seven Reel breakdowns, with timestamps and song labels](EDITING.md)
 
+[How to make hooks, one layer at a time](HOOKS.md)
+
+[How to write a script with rhythm](SCRIPTS.md)
+
+[What to take from the Edit Kit](EDIT-KIT.md)
+
 ## First edit
 
 Use Python 3.11 or 3.12, FFmpeg 6+ with ffprobe and libx264, Node.js 18+ with npm, and a bold sans and italic serif font. On Ubuntu install `ffmpeg python3-venv npm fontconfig fonts-dejavu-core fonts-liberation`. On macOS use `brew install ffmpeg node fontconfig`. You can set `EDITIT_BOLD` and `EDITIT_SERIF` to local TTF files.
