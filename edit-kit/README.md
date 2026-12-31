@@ -11,13 +11,9 @@ We are not affiliated with or endorsed by any of these creators, or by the creat
 
 ## Changed from the original
 
-This README section was added, and these files were left out:
+This README section was added, and all `.mp3` sound effects and music were left out. The kit's notes list them as Mixkit downloads, and some could not be traced to a source. The `video-shotcraft` template needs you to supply its audio. Your original zip still has the files.
 
-- All `.mp3` sound effects and music. The kit's notes list them as Mixkit downloads, and some could not be traced to a source.
-- The README images for `video-shotcraft`, which include AWS and PackyCode logos, and that project's `.github` folder.
-- Showcase videos, their thumbnails, one large demo GIF and a duplicate `vox-director.skill` package, to keep the repository small.
-
-Some images in the extra skills' own READMEs will not load, and the `video-shotcraft` template needs you to supply its audio. Your original zip still has everything.
+The AWS and PackyCode logos in `skills/video-shotcraft/assets/readme/sponsors` belong to those companies and are not covered by the kit's licenses. They appear only because the original `video-shotcraft` README names them as its sponsors. They do not sponsor Editit.
 
 For a summary of what is useful here, read [What to take from the Edit Kit](../EDIT-KIT.md). The original README follows.
 
