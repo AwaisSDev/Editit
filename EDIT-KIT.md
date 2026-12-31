@@ -1,6 +1,6 @@
 # What to take from the Edit Kit
 
-Edit Kit is a pack of 41 Claude Code skills for making videos from a prompt. The core is by Sahil Sharma (MIT) and most of the rest is open-source work by other authors. Editit does not need it, and its files are not in this repository. This guide covers the editing rules worth borrowing, what each part of the kit does, and what to know before you install your own copy.
+The original Edit Kit is a pack of 41 Claude Code skills for making videos from a prompt. The core is by Sahil Sharma (MIT) and most of the rest is open-source work by other authors. Editit does not need it to run. A copy, with [credits and a list of what was left out](edit-kit/README.md), is in the [edit-kit](edit-kit) folder. This guide covers the editing rules worth borrowing, what each part of the kit does, and what to know before you install your own copy.
 
 These notes come from reading the kit's documents and scripts. The kit itself has not been run or tested here.
 
@@ -89,13 +89,13 @@ The 11 styles are Creator Explainer, SaaS, Motion Graphics Explainer, Vox, Ali A
 ## Before you install it
 
 1. You need Claude Code, Node.js 22 or newer, FFmpeg, and Python 3.9 or newer with Pillow and NumPy.
-2. Unzip your copy and follow `START HERE.txt`. The installer copies the skills into `~/.claude/skills`, so they load in all your projects. Skills with the same name are moved to a backup folder first.
+2. Open the [edit-kit](edit-kit) folder and follow `START HERE.txt`. The installer copies the skills into `~/.claude/skills`, so they load in all your projects. Skills with the same name are moved to a backup folder first.
 3. Run the self-test it includes. It renders a three-second video and reports what is missing.
 4. Restart Claude Code and type `/edit`.
 
 Things to know first:
 
-- **Missing helpers.** Several skills send you to `/hyperframes` or `/hyperframes-core`. Those are not in the zip. They belong to [HyperFrames](https://github.com/heygen-com/hyperframes).
+- **Missing helpers.** Several skills send you to `/hyperframes` or `/hyperframes-core`. Those are not part of the kit. They belong to [HyperFrames](https://github.com/heygen-com/hyperframes).
 - **It goes online.** It downloads HyperFrames, fonts and animation code when first used.
 - **Possible cost.** `/vox-director` needs a paid Atlas Cloud key. Ask for a cost before any run that uses one.
 - **Language.** Much of `/video-clone`, `/video-shotcraft` and `/blender-product-film` is written in Chinese.
@@ -104,6 +104,6 @@ Things to know first:
 ## Rights
 
 - Keep the kit's `LICENSE`, `CREDITS.md` and `licenses` folder with any copy you share. The parts use MIT and Apache 2.0.
-- **Do not publish the sound folder.** `/video-shotcraft` carries 149 effects and 5 music tracks, which its notes list as coming from Mixkit. The notes say a few cannot be traced and must be checked before commercial use. Get sounds from the source, or use the effects Editit generates.
-- The AWS and PackyCode logos in that skill are trademarks and are not covered by its license.
-- `/camera-arc` is not listed in the kit's credits, so its author and terms are unclear.
+- **The sounds are not in this repository.** In the original zip, `/video-shotcraft` carries 149 effects and 5 music tracks, which its notes list as coming from Mixkit. The notes say a few cannot be traced and must be checked before commercial use. Get sounds from the source, or use the effects Editit generates.
+- The AWS and PackyCode logos in that skill were left out. They are trademarks and are not covered by its license.
+- `/camera-arc` was left out because the kit's credits do not list it.
